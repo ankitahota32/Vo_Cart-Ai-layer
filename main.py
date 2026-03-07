@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from model import suggest_product
+from model import suggest_outfit
 
 app = FastAPI()
 
@@ -21,3 +22,7 @@ def suggest(product: str):
         "product": product,
         "suggestion": suggestion
     }
+    
+@app.get("/suggest-outfit")
+def get_outfit(product: str):
+    return suggest_outfit(product)

@@ -26,6 +26,25 @@ suggestions = [
     "Leather Pants for a bold look",
 ]
 
+outfit_recommendations = {
+    "Leather Jacket Classic": [
+        "Experimental Denim",
+        "Chrome Sneakers"
+    ],
+    "Prism Tee": [
+        "Experimental Denim",
+        "Crazy Sneakers"
+    ],
+    "Chrome Hoodies": [
+        "Experimental Denim",
+        "Crazy Sneakers"
+    ],
+    "Tank Top": [
+        "Leather Pants",
+        "Crazy Sneakers"
+    ],
+}
+
 # Create TF-IDF vectorizer and precompute vectors for all products
 vectorizer = TfidfVectorizer().fit(product_names)
 vectors = vectorizer.transform(product_names)
@@ -49,3 +68,13 @@ def suggest_product(product: str, top_n: int = 1):
     top_indices = similarity.argsort()[::-1][:top_n]
 
     return [suggestions[i] for i in top_indices]
+
+def suggest_outfit(product):
+    if product in outfit_recommendations:
+        return {
+            "outfit": [product] + outfit_recommendations[product]
+        }
+
+    return {
+        "outfit": [product]
+    }
